@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('./partials/head') %>
+    <title><%= blog.title %></title>
+  </head>
+  <body>
+    <%- include('./partials/nav') %>
+    <div class="container mt-4 text-center w-100">
+      <div class="">
+        <div>
+          <h1><%= blog.title %></h1>
+          <div class="d-flex gap-2 justify-content-center align-items-center">
+            <div
+              style="width: 20px; height: 20px"
+              class="rounded-circle bg-danger-subtle overflow-hidden"
+            >
+              <img
+                class="w-100 h-100 object-fit-cover d-block"
+                src="<%= blog.createdby.prfileImg %>"
+                alt=""
+              />
+            </div>
+            <div style="font-size: 12px">
+              Created by - <%= blog.createdby.fullname %>
+            </div>
+          </div>
+        </div>
+        <div class="container mt-4">
+          <img src="/<%= blog.coverImg %>" width="700px" class="rounded" />
+        </div>
+        <pre class="mt-4"> <%= blog.body  %></pre>
+      </div>
+    </div>
+    <div class="container">
+        <h1 class="ms-4">Comments</h1>
+      <form
+        action="/blog/comment/<%= blog._id %>"
+        method="post"
+        class="container ms-4 d-flex gap-1"
+      >
+        <input
+          class="p-2 rounded w-25 border form-control shadow-none"
+          type="text"
+          name="content"
+          placeholder="Add Your Comment"
+        />
+        <button class="btn btn-primary" type="submit">Add</button>
+      </form>
+
+      <div class="container m-4">
+        <% comment.forEach(com => { %>
+        <div class="d-flex gap-2 mt-4 ms-4 align-items-center">
+          <div
+            style="width: 20px; height: 20px"
+            class="rounded-circle bg-danger-subtle overflow-hidden"
+          >
+            <img
+              class="w-100 h-100 object-fit-cover d-block"
+              src="<%= com.createdBy.prfileImg %>"
+              alt=""
+            />
+          </div>
+          <div style="font-size: 12px"><%= com.createdBy.fullname %></div>
+        </div>
+        <div class="container ms-4 mt-2"><span style="font-size: 15px;"><%= com.content %></span></div>
+        <% }) %>
+      </div>
+    </div>
+    <%- include('./partials/scripts') %>
+  </body>
+</html>

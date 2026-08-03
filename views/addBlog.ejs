@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('./partials/head') %>
+    <style>
+      body {
+        background-color: #222;
+        color: #888;
+      }
+    </style>
+    <title>Add Blogs</title>
+  </head>
+  <body>
+    <%- include('./partials/nav') %>
+    <div class="container mt-4">
+      <form method="post" action="/blog" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="coverImg">Cover Image</label>
+          <input
+            type="file"
+            name="coverImg"
+            class="form-control"
+            id="coverImg"
+          />
+
+          <label for="title" class="form-label">Title</label>
+          <input type="text" name="title" class="form-control" id="title" />
+        </div>
+        <div class="mb-3">
+          <label for="body" name="body" class="form-label">Body</label>
+          <textarea name="body" id="body" class="form-control"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </form>
+    </div>
+    <%- include('./partials/scripts') %>
+  </body>
+</html>
